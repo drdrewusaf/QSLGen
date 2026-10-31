@@ -4,9 +4,10 @@ QSLGen Main
 import json
 import re
 
-import menus as menu
-from logger import writer as log_writer
+import qslgen.menus as menu
+from qslgen.logger import writer as log_writer
 from qslgen import settingsFile
+from qslgen import emptySettingsFile
 from qslgen import today
 
 
@@ -15,9 +16,14 @@ def load_settings():
     Load the settings json file.
     :return settings: dict of settings from the settings json file
     """
-    with open(settingsFile, 'r') as sf:
-        settings = json.load(sf)
-        sf.close()
+    try:
+        with open(settingsFile, 'r') as sf:
+            settings = json.load(sf)
+    except FileNotFoundError:
+        with open(emptySettingsFile, 'r') as ef:
+            settings = json.load(ef)
+            with open(settingsFile, 'w') as sf:
+                json.dump(settings, sf)
     if not re.match('^(\\d){4}-(\\d){2}-(\\d){2}', settings['dateSince']):
         settings['dateSince'] = today
     return settings

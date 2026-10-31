@@ -8,15 +8,14 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from html2image import Html2Image
 
-import qso_processor
-from logger import writer as log_writer
-from qrz_api import read as api_read
-from qrz_api import write as api_write
-from qslgen import emailer
-from qslgen import oauth
+import qslgen.qso_processor as qso_processor
+from qslgen.logger import writer as log_writer
+from qslgen.qrz_api import read as api_read
+from qslgen.qrz_api import write as api_write
+from qslgen import oauth, emailer
 from qslgen import qslFilesDir
 from qslgen import wantedAdifKeys
-from qso_processor import underscore_check
+from qslgen.qso_processor import underscore_check
 
 
 def ask_to_generate(sendOrSave):
@@ -107,7 +106,7 @@ def generator_main(settings, apiKeys):
     dateSince = datetime.date.fromisoformat(settings['dateSince'])
     todayDir = Path.joinpath(Path(__file__).parent, 'cards', f'{settings['dateSince']}')
     try:
-        os.mkdir(todayDir)
+        os.makedirs(todayDir)
     except FileExistsError:
         pass
     except PermissionError:

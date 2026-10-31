@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "QSLGen"
+version = "1.0.7"
+description = "QSL Generator Package"
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = [
+    "adif-io",
+    "bs4",
+    "cryptography",
+    "google",
+    "google-api-core",
+    "google-api-python-client",
+    "google-auth",
+    "google-auth-httplib2",
+    "google-auth-oauthlib",
+    "html2image",
+    "html2text",
+    "requests"
+]
+
+[project.scripts]
+qslgen = "qslgen.main:main"

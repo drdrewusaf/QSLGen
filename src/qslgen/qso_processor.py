@@ -7,7 +7,6 @@ from qslgen import wantedAdifKeys
 
 reduced_qsos = []
 
-
 def underscore_check(ixCall):
     """
     QRZ.com uses an underscore with prefixed and suffixed callsigns. This function will either
@@ -28,7 +27,7 @@ def adif_key_selector_formatter(qsos):
     :return reduced_qsos: the dict of QSOs with on ADIF data we need/use
     """
     for q in qsos:
-        reduced_qsos = []
+        global reduced_qsos
         curr_qso = []
         keyCount = 0
         while keyCount < len(wantedAdifKeys):
@@ -64,13 +63,13 @@ def processor(qsos, dateSince):
         This is kind of janky - QRZ seems to update their QSL date whenever the QSO is updated.
         So, we're trying to use LOTW_QSLRDATE, if it's there, as a sanity check first.
         """
-        qslDate = datetime.date.fromisoformat(qsos[qsoCount][19])
-        if len(qsos[qsoCount][20]) > 0:
-            lotwQslRDate = datetime.date.fromisoformat(qsos[qsoCount][20])
+        qslDate = datetime.date.fromisoformat(qsos[qsoCount]['APP_QRZLOG_QSLDATE'])
+        if len(qsos[qsoCount]['LOTW_QSLSDATE']) > 0:
+            lotwQslRDate = datetime.date.fromisoformat(qsos[qsoCount]['LOTW_QSLSDATE'])
             if lotwQslRDate < qslDate:
                 qslDate = lotwQslRDate
         # Remove QSOs that have already been eQSL'd, do not have a public email, or are older than dateSince
-        if len(qsos[qsoCount][3]) <= 0 or 'Y' in qsos[qsoCount][4]:
+        if 'EMAIL' not in qsos[qsoCount] or 'Y' in qsos[qsoCount]['EQSL_QSL_SENT']:
             del qsos[qsoCount]
         elif qslDate < dateSince:
             del qsos[qsoCount]

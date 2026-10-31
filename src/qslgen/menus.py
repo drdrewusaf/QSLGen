@@ -4,8 +4,8 @@ Almost all of QSLgen's menus. The only menu not here is the API key editing menu
 import json
 import re
 
-import qsl_generator
-from qrz_api.key_mgmt import load_api_keys, edit_api_keys
+import qslgen.qsl_generator as qsl_generator
+from qslgen.qrz_api.key_mgmt import load_api_keys, edit_api_keys
 from qslgen import oauth
 from qslgen import settingsFile
 
@@ -65,7 +65,7 @@ def settings_menu(settings):
                     f'[5]: Keep or delete QSL cards saved on local drive.\n'
                     f'       Current:  {settings['keepQSLCard']}\n'
                     f'[6]: Change QSL Card image dimensions (should match the CALLSIGN_bg.jpg dimensions).\n'
-                    f'       Current:  {settings['imgkitOptions']['crop-w']}x{settings['imgkitOptions']['crop-h']}\n'                    
+                    f'       Current:  {settings['html2image']['width']}x{settings['html2image']['height']}\n'                    
                     f'[7]: Set/Change your name for the QSL emails.\n'
                     f'       Current:  {settings['myName']}\n'
                     f'[8]: Set/change your email address. (Only Gmail supported - see README to setup OAuth)\n'
@@ -104,8 +104,8 @@ def settings_menu(settings):
                     else:
                         settings['keepQSLCard'] = 'SAVE'
                 case 6:
-                    settings['imgkitOptions']['crop-w'] = input(f'\nPlease provide your desired image width:  ')
-                    settings['imgkitOptions']['crop-h'] = input(f'\nPlease provide your desired image height:  ')
+                    settings['html2image']['width'] = input(f'\nPlease provide your desired image width:  ')
+                    settings['html2image']['height'] = input(f'\nPlease provide your desired image height:  ')
                 case 7:
                     settings['myName'] = input(f'\nPlease enter your name as you '
                                                f'would like it to appear in the QSL emails:  ')

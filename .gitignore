@@ -1,5 +1,6 @@
 QSLGen.code-workspace
 log.txt
-qslgen\config\apikeys.txt
-qslgen\config\oauth.json
+src\qslgen\config\apikeys.txt
+src\qslgen\config\oauth.json
+src\qslgen\config\settings.json
 old code holder.py
