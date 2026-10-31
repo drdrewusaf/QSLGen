@@ -4,20 +4,25 @@ QSLGen is a utility for Ham Radio operators to generate QSL cards for station op
 > [!NOTE]
 > You must be at least an XML subscription holder at QRZ.com to use your API key(s) in QSLGen.
 
-> [!IMPORTANT]
-> QSLGen requires the following packages in the Python environment. Please install them properly before trying to run QSLGen.
-> <table>
-> <tr><td><a href="https://pypi.org/project/beautifulsoup4/">Beautiful Soup 4</a></td>
-> <td><a href="https://pypi.org/project/html2image/">html2image</a></td>
-> <td><a href="https://pypi.org/project/html2text/">html2text</a></td></tr>
-> <tr><td><a href="https://pypi.org/project/adif-io/">adif_io</a></td>
-> <td><a href="https://pypi.org/project/cryptography/">cryptography</a></td>
-> <td><a href="https://pypi.org/project/google-auth-oauthlib/">google-auth-oauthlib</a></td></tr>
-> <tr><td><a href="https://pypi.org/project/google-api-python-client/">google-api-python-client</a></td>
-> <td><a href="https://pypi.org/project/api-client/">apiclient</a></td>
-> <td><a href="https://pypi.org/project/requests/">requests</a></td></tr>
-> </table>
 ***
+
+### Installation & Portability
+
+QSLGen is packaged as a standard Python utility. You can install it and all of its required packages automatically in just two commands.
+
+```bash
+# 1. Clone the repository from GitHub
+git clone https://github.com
+cd QSLGen
+
+# 2. Install the package and dependencies locally
+pip install .
+```
+
+*Note: If you are actively developing or modifying the code, you can instead install it in editable mode using `pip install -e .`.*
+
+***
+
 ### Setup
 Please go into the settings menu when you first launch QSLGen.
 
@@ -66,8 +71,10 @@ The Curr_QSLGen.html file is created on the fly while QSLGen is running and iter
 QSLGen needs your API key(s). You will enter them in the settings menu, and it will create and encrypt an apikeys.txt file with the API keys given.
 
 ***
+
 ## Usage
-Simply run the python script after fulfilling the requirements above, and follow the onscreen prompts.
-```
-python main.py
+Once installed, you no longer need to navigate to the specific script folder. Simply open your terminal anywhere on your system and invoke the global entry point command:
+
+```bash
+qslgen
 ```
