@@ -12,7 +12,7 @@ QSLGen is packaged as a standard Python utility. You can install it and all of i
 
 ```bash
 # 1. Clone the repository from GitHub
-git clone https://github.com
+git clone https://github.com/drdrewusaf/QSLGen
 cd QSLGen
 
 # 2. Install the package and dependencies locally
